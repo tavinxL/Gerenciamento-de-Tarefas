@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerenciamento Todo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <p class="brand">Gerenciamento Todo</p>
+    <p class="tagline">Organize, acompanhe e conclua suas tarefas.</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel form-panel" aria-labelledby="form-title">
+      <div class="panel-head">
+        <h1 id="form-title">Nova tarefa</h1>
+        <p id="form-hint">Preencha os campos e salve no banco.</p>
+      </div>
+
+      <form id="task-form" novalidate>
+        <input type="hidden" id="task-id" />
+
+        <label class="field">
+          <span>Nome</span>
+          <input type="text" id="nometarefa" name="nometarefa" required maxlength="120" placeholder="Ex.: Revisar relatório" />
+        </label>
+
+        <label class="field">
+          <span>Descrição</span>
+          <textarea id="descricao" name="descricao" rows="3" placeholder="Detalhes da tarefa"></textarea>
+        </label>
+
+        <label class="field">
+          <span>Status</span>
+          <select id="status" name="status" required>
+            <option value="NAO_COMECADA">Não começada</option>
+            <option value="EM_ANDAMENTO">Em andamento</option>
+            <option value="CONCLUIDO">Concluído</option>
+          </select>
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Data início</span>
+            <input type="date" id="dataInicio" name="dataInicio" required />
+          </label>
+          <label class="field">
+            <span>Data fim</span>
+            <input type="date" id="dataFim" name="dataFim" required />
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="submit-btn">Criar tarefa</button>
+          <button type="button" class="btn btn-ghost" id="cancel-edit" hidden>Cancelar edição</button>
+        </div>
+      </form>
+
+      <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
+    </section>
+
+    <section class="panel list-panel" aria-labelledby="list-title">
+      <div class="panel-head list-head">
+        <div>
+          <h2 id="list-title">Tarefas</h2>
+          <p id="task-count">Carregando...</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filtrar por status">
+          <button type="button" class="chip active" data-filter="TODOS">Todas</button>
+          <button type="button" class="chip" data-filter="NAO_COMECADA">Não começada</button>
+          <button type="button" class="chip" data-filter="EM_ANDAMENTO">Em andamento</button>
+          <button type="button" class="chip" data-filter="CONCLUIDO">Concluído</button>
+        </div>
+      </div>
+
+      <ul class="task-list" id="task-list"></ul>
+      <p class="empty" id="empty-state" hidden>Nenhuma tarefa encontrada.</p>
+    </section>
+  </main>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
